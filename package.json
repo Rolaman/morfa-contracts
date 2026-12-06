@@ -5,12 +5,15 @@
   "type": "module",
   "scripts": {
     "build": "hardhat build",
+    "build:prod": "hardhat build --build-profile production --force",
     "typecheck": "hardhat build && tsc --noEmit",
     "test": "hardhat test",
     "test:solidity": "hardhat test solidity",
     "test:fork": "hardhat test nodejs",
     "sync-abi": "tsx scripts/sync-abi.ts",
     "deploy": "hardhat run scripts/deploy-rebalancer.ts",
+    "deploy:dry-run": "DRY_RUN=true hardhat --build-profile production --network mainnetFork run scripts/deploy-rebalancer.ts",
+    "deploy:mainnet": "hardhat --build-profile production --network mainnet run scripts/deploy-rebalancer.ts",
     "verify:etherscan": "tsx scripts/verify-rebalancer.ts",
     "verify:export": "tsx scripts/verify-rebalancer.ts --export-only"
   },

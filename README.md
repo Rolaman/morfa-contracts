@@ -25,18 +25,21 @@ npm test                # Run all Solidity + Mainnet fork tests
 npm run sync-abi        # Export typed MorfaRebalancer ABI into ../morfa-shared
 ```
 
-## Deploying & Verifying
+## Deploying & Verifying (Hardhat 3 Production Profile)
 
-Configure `.env` (see `.env.example`) and verify parameters with `DRY_RUN=true` before broadcasting:
+Configure `.env` (see `.env.example`; automatically loaded by `hardhat.config.ts` and verification scripts without overriding shell env vars), run a clean `production` build (`optimizer.runs = 1000`), and validate every starter market + gas estimate with `deploy:dry-run` before broadcasting:
 
 ```bash
-DRY_RUN=true npx hardhat run scripts/deploy-rebalancer.ts --network mainnetFork
-npx hardhat run scripts/deploy-rebalancer.ts --network mainnet
+npm run build:prod
+npm run deploy:dry-run
+npm run deploy:mainnet
 ```
 
-Verify deployed bytecode on Etherscan V2 (or export Standard JSON Input for manual upload / Sourcify):
+`deploy:mainnet` uses `viem.sendDeploymentTransaction` (printing `txHash` immediately before waiting for 2 Mainnet confirmations), asserts every on-chain role/parameter post-deploy, and writes the public deployment manifest to `deployments/mainnet.json`.
+
+Verify deployed bytecode on Etherscan V2 (reads `REBALANCER_ADDRESS` from `.env` or `deployments/mainnet.json`, or export Standard JSON Input for manual upload / Sourcify):
 
 ```bash
-npm run verify:etherscan   # requires REBALANCER_ADDRESS + ETHERSCAN_API_KEY
-npm run verify:export      # writes artifacts/MorfaRebalancer.standard-json-input.json
+npm run verify:etherscan
+npm run verify:export
 ```

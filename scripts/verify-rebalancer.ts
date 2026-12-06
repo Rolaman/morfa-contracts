@@ -2,6 +2,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { encodeAbiParameters, getAddress, isAddress, isHex, type Address, type Hex } from "viem";
 
+// Auto-load local .env without overriding already-set shell environment variables
+const envPath = path.resolve(process.cwd(), ".env");
+if (fs.existsSync(envPath) && typeof process.loadEnvFile === "function") {
+  process.loadEnvFile(envPath);
+}
+
 const MORPHO_BLUE: Address = getAddress("0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb");
 const USDC: Address = getAddress("0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48");
 
@@ -127,9 +133,11 @@ async function main(): Promise<void> {
     initialMarkets,
   });
 
+  const optimizer = (buildInfo.input.settings as { optimizer?: { enabled?: boolean; runs?: number } })?.optimizer;
   console.log("=== MorfaRebalancer Verification Payload ===");
   console.log(`Build info:       ${path.basename(file)}`);
   console.log(`Compiler version: ${compilerVersion}`);
+  console.log(`Optimizer:        enabled=${optimizer?.enabled ?? false}, runs=${optimizer?.runs ?? 0}`);
   console.log(`Contract name:    ${contractName}`);
   console.log(`Chain ID:         ${chainId}`);
   console.log(`Starter markets:  ${initialMarkets.length}`);
@@ -145,7 +153,20 @@ async function main(): Promise<void> {
     return;
   }
 
-  const contractAddress = requireAddress("REBALANCER_ADDRESS");
+  let contractAddress: Address;
+  if (process.env.REBALANCER_ADDRESS?.trim()) {
+    contractAddress = requireAddress("REBALANCER_ADDRESS");
+  } else {
+    const manifestPath = path.resolve(process.cwd(), "deployments/mainnet.json");
+    if (!fs.existsSync(manifestPath)) {
+      throw new Error("Missing REBALANCER_ADDRESS in env and no deployments/mainnet.json found");
+    }
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8")) as { address?: string };
+    if (!manifest.address || !isAddress(manifest.address)) {
+      throw new Error(`Invalid address in ${manifestPath}`);
+    }
+    contractAddress = getAddress(manifest.address);
+  }
   const apiKey = process.env.ETHERSCAN_API_KEY?.trim();
   if (!apiKey) {
     throw new Error(
