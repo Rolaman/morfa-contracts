@@ -11,8 +11,9 @@ Hardhat 3 + `viem` smart contracts project for Morfa (Ethereum Mainnet).
 | **Deploy Tx** | [`0x15bd0cbce2ac5c195be88fe584c28ee83ab95fbd1a13b2185426da340f2de57c`](https://etherscan.io/tx/0x15bd0cbce2ac5c195be88fe584c28ee83ab95fbd1a13b2185426da340f2de57c) |
 | **Block** | `#26570409` (`2026-12-06`) |
 | **Compiler** | `solc v0.8.28+commit.7893614a` (`evmVersion: cancun`, `optimizer.runs: 1000`) |
-| **Verification** | Verified on Etherscan V2 (`MorfaRebalancer`) |
+| **Verification** | Verified on Etherscan V2 & Sourcify (`exact_match`) |
 | **Manifest** | [`deployments/mainnet.json`](./deployments/mainnet.json) |
+| **Automated Security Scan** | [`audits/auditagent-scan-3-2026-12-06.pdf`](./audits/auditagent-scan-3-2026-12-06.pdf) ([summary & notes](./audits/README.md)) |
 
 ## Contract Scope
 
