@@ -2,6 +2,18 @@
 
 Hardhat 3 + `viem` smart contracts project for Morfa (Ethereum Mainnet).
 
+## Ethereum Mainnet Deployment
+
+| Field | Value |
+|---|---|
+| **Contract** | `MorfaRebalancer` (immutable, non-upgradable) |
+| **Address** | [`0x2135195643CCC32513Da3baDC6394FbaB8Fb9cfA`](https://etherscan.io/address/0x2135195643CCC32513Da3baDC6394FbaB8Fb9cfA#code) |
+| **Deploy Tx** | [`0x15bd0cbce2ac5c195be88fe584c28ee83ab95fbd1a13b2185426da340f2de57c`](https://etherscan.io/tx/0x15bd0cbce2ac5c195be88fe584c28ee83ab95fbd1a13b2185426da340f2de57c) |
+| **Block** | `#26570409` (`2026-12-06`) |
+| **Compiler** | `solc v0.8.28+commit.7893614a` (`evmVersion: cancun`, `optimizer.runs: 1000`) |
+| **Verification** | Verified on Etherscan V2 (`MorfaRebalancer`) |
+| **Manifest** | [`deployments/mainnet.json`](./deployments/mainnet.json) |
+
 ## Contract Scope
 
 - [`contracts/MorfaRebalancer.sol`](./contracts/MorfaRebalancer.sol) — immutable, non-custodial Morpho Blue USDC rebalancer for Mode A (Direct Wallet), built on `@openzeppelin/contracts` (`AccessControlDefaultAdminRules`, `Pausable`, `ReentrancyGuardTransient`, `SafeERC20`, `Math`, `SafeCast`, `Time`, `EnumerableSet`):
