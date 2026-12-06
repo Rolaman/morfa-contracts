@@ -1,0 +1,28 @@
+{
+  "name": "morfa-contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "hardhat build",
+    "typecheck": "hardhat build && tsc --noEmit",
+    "test": "hardhat test",
+    "test:solidity": "hardhat test solidity",
+    "test:fork": "hardhat test nodejs",
+    "sync-abi": "tsx scripts/sync-abi.ts",
+    "deploy": "hardhat run scripts/deploy-rebalancer.ts",
+    "verify:etherscan": "tsx scripts/verify-rebalancer.ts",
+    "verify:export": "tsx scripts/verify-rebalancer.ts --export-only"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.7",
+    "@types/node": "^22.10.0",
+    "hardhat": "^3.24.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "viem": "^2.47.6"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1"
+  }
+}

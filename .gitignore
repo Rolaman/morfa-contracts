@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Hardhat & TypeScript build outputs
+artifacts/
+cache/
+typechain-types/
+coverage/
+*.tsbuildinfo
+
+# Env & secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+
+# Audits & archives
+.solidity-auditor/
+*.zip
+
+# OS & editors
+.DS_Store
+*.log
+npm-debug.log*
+.idea/
+.vscode/
